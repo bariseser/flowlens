@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-demo/
+coverage/
+
+# local settings and secrets
+.env
+.env.*
+!.env.example
+
+# editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+*.log

@@ -1,0 +1,60 @@
+# Push a tag like v0.2.0 (e.g. `npm version minor && git push --follow-tags`) and this
+# creates the GitHub Release with generated notes and downloadable builds.
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history so release notes cover every change since the last tag
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Tag must match package.json version
+        run: |
+          expected="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version ($expected). Use 'npm version' to bump both."
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run build:demo
+
+      - name: Package
+        run: |
+          v="$GITHUB_REF_NAME"
+          mkdir -p out "flowlens-$v"
+          # deployable bundle: static UI, log service, CLI and docs
+          cp -r dist server cli package.json README.md LICENSE NOTICE .env.example "flowlens-$v/"
+          zip -qr "out/flowlens-$v.zip" "flowlens-$v"
+          # the demo as one HTML file that runs offline
+          cp dist-demo/index.html "out/flowlens-demo-$v.html"
+          (cd out && sha256sum * > SHA256SUMS.txt)
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="$GITHUB_REF_NAME"
+          prerelease=""
+          case "$v" in v0.*|*-*) prerelease="--prerelease" ;; esac
+          gh release create "$v" out/* \
+            --title "Flowlens $v" \
+            --generate-notes \
+            --verify-tag \
+            $prerelease

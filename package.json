@@ -1,0 +1,52 @@
+{
+  "name": "flowlens",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A modern management console for Apache NiFi 2.x: dashboard, flow canvas, queues, admin, logs and a flow-as-code CLI",
+  "keywords": [
+    "apache-nifi",
+    "nifi",
+    "dataflow",
+    "etl",
+    "data-pipeline",
+    "dashboard",
+    "observability",
+    "flow-as-code"
+  ],
+  "license": "Apache-2.0",
+  "homepage": "https://bariseser.github.io/flowlens/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bariseser/flowlens.git"
+  },
+  "bugs": "https://github.com/bariseser/flowlens/issues",
+  "bin": {
+    "flowlens": "cli/flowlens.mjs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:demo": "vite build --mode demo",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "log-server": "node server/log-server.mjs",
+    "cli": "node cli/flowlens.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}
