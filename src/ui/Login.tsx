@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { errorText } from '../lib/hooks'
 import { Logo } from './Logo'
+import { Credits } from './Credits'
 
 declare const __APP_VERSION__: string
 
@@ -68,6 +69,9 @@ export function Login({ onLogin, onDemo, checking }: Props) {
           Explore with a simulated NiFi
         </button>
         <p className="muted small trademark">Apache NiFi and NiFi are trademarks of the Apache Software Foundation. Flowlens is an independent project, not affiliated with the ASF.</p>
+        <div className="login-credits">
+          <Credits compact />
+        </div>
       </form>
     </div>
   )

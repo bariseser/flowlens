@@ -13,6 +13,7 @@ import { Login } from './ui/Login'
 import { Logo } from './ui/Logo'
 import { Icon } from './ui/Icon'
 import { formatCount } from './lib/format'
+import { Credits, REPO_URL } from './ui/Credits'
 
 declare const __DEMO_BUILD__: boolean
 declare const __APP_VERSION__: string
@@ -162,7 +163,7 @@ function Shell({ theme, onTheme, onLogout }: { theme: Theme; onTheme: () => void
           <span className="version" title="Flowlens version">v{__APP_VERSION__}</span>
           {client.mode === 'demo' && <span className="demo-badge" title="Data comes from an in-browser simulation">Demo</span>}
           {__DEMO_BUILD__ && (
-            <a className="gh-link" href="https://github.com/bariseser/flowlens" target="_blank" rel="noreferrer" title="Source code on GitHub">
+            <a className="gh-link" href={REPO_URL} target="_blank" rel="noreferrer" title="Source code on GitHub">
               GitHub ↗
             </a>
           )}
@@ -227,6 +228,14 @@ function Shell({ theme, onTheme, onLogout }: { theme: Theme; onTheme: () => void
         {route.view === 'logs' && <LogsView file={route.file} />}
         {route.view === 'admin' && <AdminView section={route.section} select={route.select} />}
       </main>
+      <footer className="app-footer">
+        <Credits />
+        <span className="spacer" />
+        <a href={`${REPO_URL}/issues`} target="_blank" rel="noreferrer">
+          Report an issue
+        </a>
+        <span className="muted">Apache NiFi is a trademark of the ASF; Flowlens is not affiliated with it.</span>
+      </footer>
       <CommandPalette open={palette} onClose={() => setPalette(false)} commands={commands()} />
     </div>
   )
