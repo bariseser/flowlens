@@ -1,7 +1,7 @@
 {
   "name": "flowlens",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "A modern management console for Apache NiFi 2.x: dashboard, flow canvas, queues, admin, logs and a flow-as-code CLI",
   "keywords": [
